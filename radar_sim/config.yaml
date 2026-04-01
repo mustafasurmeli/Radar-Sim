@@ -1,0 +1,51 @@
+# config.yaml — Radar Sim Merkezi Konfigürasyon
+
+radar:
+  carrier_freq_hz: 10.525e9
+  speed_of_light: 299792458.0
+
+signal:
+  sample_rate: 20000
+  n_fft: 2048
+  dc_block_enabled: true
+  dc_block_cutoff_hz: 30.0
+  dc_block_order: 4
+  window: "hann"
+
+cfar:
+  type: "ca"
+  num_guard: 4
+  num_ref: 16
+  bias_db: 12.0
+  os_k: 12
+  edge_bias_db: 6.0
+
+kalman:
+  process_noise_std: 1.0
+  measurement_noise_std: 0.5
+  adaptive: true
+  chi2_threshold: 3.0
+  adaptive_decay: 0.8
+  model: "cv"
+
+tracker:
+  confirm_hits: 3
+  delete_misses: 5
+  coast_misses: 15
+  gate_distance: 5.0
+  coast_gate_factor: 2.0
+
+classifier:
+  model_type: "random_forest"
+  n_estimators: 100
+  feature_half_width: 40
+  classes: ["insan", "drone", "kus", "arac"]
+
+logger:
+  format: "hdf5"
+  output_dir: "logs/"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
